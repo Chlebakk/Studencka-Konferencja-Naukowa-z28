@@ -1,76 +1,35 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Studencka konferencja naukowa</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+<body data-strona="start">
 
-<body>
-<!-- GŁÓWNA ZAWARTOŚĆ: 4 EKRANY -->
 <main>
-      <section id="screen-start">
-      <h1>1. Start (Oś główna)</h1>
-      <p>Ekran startowy aplikacji – wybór głównego zadania przez uczestnika konferencji.</p>
+  <h1>Co chcesz zrobić?</h1>
 
-      <article>
-        <h2>Program konferencji</h2>
-        <p>Przeglądaj referaty z podziałem na dni i sesje tematyczne.</p>
-        <button onclick="showScreen('program')">Przejdź do listy</button>
-      </article>
+  <div class="punkt punkt-glowny">
+    <h2>Przeglądaj program</h2>
+    <p>Lista referatów z podziałem na dni i sesje, z salą i godziną.</p>
+    <a class="btn btn-glowny" href="program.html">Zobacz program</a>
+  </div>
 
-      <article>
-        <h2>Mój harmonogram</h2>
-        <p>Sprawdź zapisane wystąpienia, sale oraz godziny.</p>
-        <button onclick="showScreen('harmonogram')">Otwórz harmonogram</button>
-      </article>
+  <div class="punkt">
+    <h2>Mój harmonogram</h2>
+    <p>Zapisane wystąpienia, sale oraz godziny.</p>
+    <a class="btn" href="harmonogram.html">Otwórz harmonogram</a>
+  </div>
 
-      <article>
-        <h2>Rejestracja</h2>
-        <p>Zarejestruj udział jako słuchacz lub zgłoś własny referat.</p>
-        <button onclick="showScreen('rejestracja')">Otwórz formularz</button>
-      </article>
-      </section>
+  <div class="punkt">
+    <h2>Rejestracja</h2>
+    <p>Zarejestruj udział jako słuchacz lub zgłoś własny referat.</p>
+    <a class="btn" href="rejestracja.html">Otwórz formularz</a>
+  </div>
+</main>
 
-    <!-- EKRAN 2: PROGRAM (LISTA) -->
-    <section id="screen-program" hidden>
-      <p><button onclick="showScreen('start')">← Powrót na Start</button></p>
-      <h1>2. Program konferencji (Ekran listy)</h1>
-      <p>Widok listy referatów z podziałem na dni i sesje.</p>
-      <p><em>[Miejsce na listę referatów wczytaną z pliku JSON/CSV]</em></p>
-    </section>
-
-    <!-- EKRAN 3: MÓJ HARMONOGRAM -->
-    <section id="screen-harmonogram" hidden>
-      <p><button onclick="showScreen('start')">← Powrót na Start</button></p>
-      <h1>3. Mój harmonogram</h1>
-      <p>Widok wybranych wystąpień uczestnika.</p>
-      <p><em>[Miejsce na wybrane referaty użytkownika]</em></p>
-    </section>
-
-    <!-- EKRAN 4: REJESTRACJA (FORMULARZ) -->
-    <section id="screen-rejestracja" hidden>
-      <p><button onclick="showScreen('start')">← Powrót na Start</button></p>
-      <h1>4. Rejestracja / Zgłoszenie referatu (Formularz)</h1>
-      <p>Widok formularza rejestracji uczestnika lub prelegenta.</p>
-      <p><em>[Miejsce na pola formularza i walidację]</em></p>
-    </section>
-
-  </main>
-    <!-- RAMA GRAFICZNA: STOPKA -->
-  <footer>
-    <hr />
-    <p>Zespół 28 – Studencka konferencja naukowa </p>
-  </footer>
-
-  <script>
-    function showScreen(screenId) {
-      document.querySelectorAll('main > section').forEach(section => {
-        section.hidden = true;
-      });
-      document.getElementById('screen-' + screenId).hidden = false;
-    }
-  </script>
-
+<script src="layout.js"></script>
 </body>
 </html>
